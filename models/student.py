@@ -1,0 +1,35 @@
+from person import Person
+
+class Student(Person):
+    studentCount = 0
+
+    def __init__(self, name, surname, age, studentID, scholarship):
+        super().__init__(name, surname, age)
+        self.studentID = studentID
+        self.scholarShip = scholarship
+        self.__grades = []
+
+        Student.studentCount += 1
+
+    def addGrade(self, newGrade):
+        if 0 <= newGrade <= 100:
+            self.__grades.append(newGrade)
+        else:
+            print("Grade must be between 0 and 100")
+
+    @property
+    def grades(self):
+        return self.__grades.copy()
+
+    def getAverage(self):
+        if len(self.__grade) == 0:
+            return 0
+
+        return sum(self.__grades) / len(self.__grades)
+
+    def __str__(self):
+        return f"ID: {self.studentID}{super().__str__()}"
+
+    @classmethod
+    def getStudentCount(cls):
+        return cls.studentCount

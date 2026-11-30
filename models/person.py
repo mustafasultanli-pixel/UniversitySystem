@@ -6,3 +6,4 @@ class Person:
 
     def __str__(self):
         return f"Name: {self.name}\nSurname: {self.surname}\nAge: {self._age}"
+
